@@ -1,5 +1,7 @@
 # PQDrill
 
+[![PyPI](https://img.shields.io/pypi/v/pqdrill)](https://pypi.org/project/pqdrill/) [![Tests](https://github.com/sunilteja93/pqdrill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sunilteja93/pqdrill/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 **Practice cryptographic algorithm retirement before you need it.**
 
 PQDrill is an experimental, local-first toolkit for cryptographic inventory, migration triage and controlled algorithm retirement drills. It exercises established OpenSSL implementations rather than inventing cryptography. It is designed for developers, security engineers and infrastructure teams evaluating post-quantum migration.
@@ -10,17 +12,36 @@ PQDrill is an experimental, local-first toolkit for cryptographic inventory, mig
 
 Python 3.10+ is required; the inventory, migration plan and policy commands have no runtime Python dependencies. Runtime PQC tests and hybrid TLS need OpenSSL 3.5+ with compatible provider support. Use a trusted OpenSSL executable. On macOS, install OpenSSL 3 via Homebrew if needed and use its executable explicitly (Apple's system `openssl` may be LibreSSL).
 
+Install from [PyPI](https://pypi.org/project/pqdrill/):
+
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install .
-pqdrill --help
+python -m pip install pqdrill
+pqdrill --version
 pqdrill capabilities
 # macOS with Homebrew OpenSSL:
 pqdrill --openssl "$(brew --prefix openssl@3)/bin/openssl" capabilities
 ```
 
-This source distribution is not yet published to PyPI. Do not install an unrelated package by name.
+Try a synthetic algorithm retirement drill from any directory with compatible OpenSSL:
+
+```sh
+pqdrill drill --profile ai-infrastructure --retire RSA
+```
+
+Exit code 1 is expected when the synthetic RSA workflow is blocked; exit 2 indicates incomplete evidence or execution error. Surviving a drill is not proof of post-quantum readiness.
+
+The first public package is [v0.3.1](https://pypi.org/project/pqdrill/0.3.1/), published via GitHub Actions Trusted Publishing with digital publication attestations. To reproduce the repository examples below, clone the matching release tag (the wheel does not include the example tree), then install from source in a clean environment:
+
+```sh
+git clone --branch v0.3.1 https://github.com/sunilteja93/pqdrill.git
+cd pqdrill
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+```
+
 
 ## Inventory and migration triage
 
