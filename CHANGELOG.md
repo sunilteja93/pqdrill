@@ -1,3 +1,9 @@
+# v0.3.1
+
+- Fix the container Git ownership check in release automation using a command-scoped exception for the checked-out workspace.
+- Exercise Git ref/ownership validation during pull request CI as well as release-tag builds.
+- Preserve the protected v0.3.0 tag; its PyPI publication was not attempted after the release build failed. No cryptographic runtime changes.
+
 # v0.3.0
 
 - Verified OpenSSL subprocess phase timing, median and nearest-rank P95.
