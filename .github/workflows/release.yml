@@ -45,8 +45,13 @@ jobs:
                   raise SystemExit(f"Tag {tag} does not match package version {version}")
           print(f"Package: pqdrill {version}")
           PY
+          # The container user can differ from the checkout owner. Trust only
+          # this runner workspace, for this command; never use safe.directory=*.
           if [ "$REF_TYPE" = tag ]; then
-            git merge-base --is-ancestor HEAD refs/remotes/origin/main
+            git -c safe.directory="$GITHUB_WORKSPACE" merge-base --is-ancestor HEAD refs/remotes/origin/main
+          else
+            # Exercise the same Git ownership/ref checks on the PR merge commit.
+            git -c safe.directory="$GITHUB_WORKSPACE" merge-base --is-ancestor refs/remotes/origin/main HEAD
           fi
       - name: Install test and packaging tools
         run: python -m pip install -e '.[test]' build twine
