@@ -1,0 +1,9 @@
+{
+  "synthetic_fixture_only": true,
+  "jwt_algorithm": "RS256",
+  "checkpoint_signature": "RSA",
+  "agent_identity": "Ed25519",
+  "candidate_checkpoint_signature": "ML-DSA-65",
+  "candidate_key_establishment": "X25519MLKEM768",
+  "data_encryption": "AES-256-GCM"
+}

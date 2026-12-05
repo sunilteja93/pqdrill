@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "migration-plan",
+  "actions": [
+    {
+      "algorithm": "Ed25519",
+      "purpose": "signature",
+      "candidate_count": 2,
+      "locations": [
+        {
+          "path": "legacy_config.json",
+          "line": 5
+        },
+        {
+          "path": "workflows.json",
+          "line": 8
+        }
+      ],
+      "next_step": "ML-DSA or SLH-DSA",
+      "required_validation": [
+        "Confirm actual runtime use and data sensitivity",
+        "Select protocol-compatible replacement and verify peer interoperability",
+        "Test rollback, key rotation and downgrade resistance in staging"
+      ]
+    },
+    {
+      "algorithm": "RSA",
+      "purpose": "signature or encryption",
+      "candidate_count": 3,
+      "locations": [
+        {
+          "path": "legacy_config.json",
+          "line": 3
+        },
+        {
+          "path": "legacy_config.json",
+          "line": 4
+        },
+        {
+          "path": "workflows.json",
+          "line": 4
+        }
+      ],
+      "next_step": "ML-DSA/SLH-DSA for signatures; redesign encryption using an approved KEM-based protocol",
+      "required_validation": [
+        "Confirm actual runtime use and data sensitivity",
+        "Select protocol-compatible replacement and verify peer interoperability",
+        "Test rollback, key rotation and downgrade resistance in staging"
+      ]
+    }
+  ],
+  "prioritization": "Unranked candidates; prioritize long-lived confidential data, trust anchors and operational criticality after owner review.",
+  "limitations": [
+    "Text-pattern candidates only; no proof of runtime use or absence.",
+    "Excluded directories, unsupported formats and dependencies are not inventoried.",
+    "Run on a stable, trusted checkout; not hardened against concurrent path replacement.",
+    "Not an automated remediation plan or compliance determination."
+  ]
+}

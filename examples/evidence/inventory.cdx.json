@@ -1,0 +1,178 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "pqdrill:coverage",
+        "value": "partial-heuristic-inventory"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:AES-256-GCM",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqdrill:evidence",
+          "value": "heuristic-candidate"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "legacy_config.json:8"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:Ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqdrill:evidence",
+          "value": "heuristic-candidate"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "legacy_config.json:5"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "workflows.json:8"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ML-DSA-65",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqdrill:evidence",
+          "value": "heuristic-candidate"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "legacy_config.json:6"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "workflows.json:5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ML-KEM-768",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqdrill:evidence",
+          "value": "heuristic-candidate"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "workflows.json:7"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:RSA",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqdrill:evidence",
+          "value": "heuristic-candidate"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "legacy_config.json:3"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "legacy_config.json:4"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "workflows.json:4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:SLH-DSA-SHA2-128s",
+      "name": "SLH-DSA-SHA2-128s",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqdrill:evidence",
+          "value": "heuristic-candidate"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "workflows.json:6"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:X25519MLKEM768",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqdrill:evidence",
+          "value": "heuristic-candidate"
+        },
+        {
+          "name": "pqdrill:location",
+          "value": "legacy_config.json:7"
+        }
+      ]
+    }
+  ]
+}

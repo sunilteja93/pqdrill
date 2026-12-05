@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "policy",
+  "profile": "pqc",
+  "status": "review-required",
+  "flagged": [
+    {
+      "path": "legacy_config.json",
+      "line": 3,
+      "algorithm": "RSA",
+      "family": "RSA",
+      "purpose": "signature or encryption",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA/SLH-DSA for signatures; redesign encryption using an approved KEM-based protocol",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "legacy_config.json",
+      "line": 4,
+      "algorithm": "RSA",
+      "family": "RSA",
+      "purpose": "signature or encryption",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA/SLH-DSA for signatures; redesign encryption using an approved KEM-based protocol",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "legacy_config.json",
+      "line": 5,
+      "algorithm": "Ed25519",
+      "family": "ECC",
+      "purpose": "signature",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA or SLH-DSA",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "workflows.json",
+      "line": 4,
+      "algorithm": "RSA",
+      "family": "RSA",
+      "purpose": "signature or encryption",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA/SLH-DSA for signatures; redesign encryption using an approved KEM-based protocol",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "workflows.json",
+      "line": 8,
+      "algorithm": "Ed25519",
+      "family": "ECC",
+      "purpose": "signature",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA or SLH-DSA",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    }
+  ],
+  "incomplete_scan": false,
+  "limitations": [
+    "Text-pattern candidates only; no proof of runtime use or absence.",
+    "Excluded directories, unsupported formats and dependencies are not inventoried.",
+    "Run on a stable, trusted checkout; not hardened against concurrent path replacement.",
+    "No result certifies PQ security or compliance."
+  ]
+}

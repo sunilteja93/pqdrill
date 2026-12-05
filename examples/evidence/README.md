@@ -1,0 +1,3 @@
+# Recorded local alpha evidence
+
+Generated using Python 3.13.5 and OpenSSL 3.5.5. These are actual reports from the bundled synthetic AI-oriented fixtures, not customer data. Reproduce using the README commands with `examples/ai-infrastructure` as the scan root (do not scan generated reports). RSA retirement: 1 blocked, 4 survived, 0 inconclusive. ML-KEM + ML-DSA retirement: 2 blocked, 3 survived, 0 inconclusive. The latter is a hypothetical policy scenario, not evidence that those algorithms are broken. All 26 tests passed locally with `PQDRILL_REQUIRE_PQC=1`, including the loopback TLS test. The wheel was installed in a clean virtual environment. Hosted CI, Docker and formal CBOM schema validation were not run.

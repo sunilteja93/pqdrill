@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "kind": "inventory",
+  "files_scanned": 2,
+  "files_considered": 2,
+  "skipped": {},
+  "truncated": false,
+  "findings": [
+    {
+      "path": "legacy_config.json",
+      "line": 3,
+      "algorithm": "RSA",
+      "family": "RSA",
+      "purpose": "signature or encryption",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA/SLH-DSA for signatures; redesign encryption using an approved KEM-based protocol",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "legacy_config.json",
+      "line": 4,
+      "algorithm": "RSA",
+      "family": "RSA",
+      "purpose": "signature or encryption",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA/SLH-DSA for signatures; redesign encryption using an approved KEM-based protocol",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "legacy_config.json",
+      "line": 5,
+      "algorithm": "Ed25519",
+      "family": "ECC",
+      "purpose": "signature",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA or SLH-DSA",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "legacy_config.json",
+      "line": 6,
+      "algorithm": "ML-DSA-65",
+      "family": "ML-DSA",
+      "purpose": "signature",
+      "posture": "pqc-standard",
+      "recommendation": "FIPS 204; assess protocol and implementation",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "legacy_config.json",
+      "line": 7,
+      "algorithm": "X25519MLKEM768",
+      "family": "HYBRID",
+      "purpose": "key agreement",
+      "posture": "hybrid",
+      "recommendation": "Assess negotiation, authentication and fallback policy separately",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "legacy_config.json",
+      "line": 8,
+      "algorithm": "AES-256-GCM",
+      "family": "AES",
+      "purpose": "authenticated encryption",
+      "posture": "symmetric",
+      "recommendation": "Review key management and nonce handling",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "workflows.json",
+      "line": 4,
+      "algorithm": "RSA",
+      "family": "RSA",
+      "purpose": "signature or encryption",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA/SLH-DSA for signatures; redesign encryption using an approved KEM-based protocol",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "workflows.json",
+      "line": 5,
+      "algorithm": "ML-DSA-65",
+      "family": "ML-DSA",
+      "purpose": "signature",
+      "posture": "pqc-standard",
+      "recommendation": "FIPS 204; assess protocol and implementation",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "workflows.json",
+      "line": 6,
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "family": "SLH-DSA",
+      "purpose": "signature",
+      "posture": "pqc-standard",
+      "recommendation": "FIPS 205; assess protocol and implementation",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "workflows.json",
+      "line": 7,
+      "algorithm": "ML-KEM-768",
+      "family": "ML-KEM",
+      "purpose": "key encapsulation",
+      "posture": "pqc-standard",
+      "recommendation": "FIPS 203; assess protocol and implementation",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    },
+    {
+      "path": "workflows.json",
+      "line": 8,
+      "algorithm": "Ed25519",
+      "family": "ECC",
+      "purpose": "signature",
+      "posture": "quantum-vulnerable",
+      "recommendation": "ML-DSA or SLH-DSA",
+      "evidence": "text-pattern",
+      "confidence": "candidate"
+    }
+  ],
+  "limitations": [
+    "Text-pattern candidates only; no proof of runtime use or absence.",
+    "Excluded directories, unsupported formats and dependencies are not inventoried.",
+    "Run on a stable, trusted checkout; not hardened against concurrent path replacement."
+  ]
+}

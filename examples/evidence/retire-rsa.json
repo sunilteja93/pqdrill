@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "retirement-drill",
+  "retired": [
+    "RSA"
+  ],
+  "workflows": [
+    {
+      "id": "legacy-model-signing",
+      "operation": "signature",
+      "algorithm": "RSA",
+      "baseline": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "valid_signature_verified": true,
+        "altered_message_rejected": true,
+        "signature_bytes": 256
+      },
+      "retirement": {
+        "status": "policy-denied",
+        "evidence": "local-harness-policy"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "id": "migrated-model-signing",
+      "operation": "signature",
+      "algorithm": "ML-DSA-65",
+      "baseline": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "valid_signature_verified": true,
+        "altered_message_rejected": true,
+        "signature_bytes": 3309
+      },
+      "retirement": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "valid_signature_verified": true,
+        "altered_message_rejected": true,
+        "signature_bytes": 3309
+      },
+      "outcome": "survived"
+    },
+    {
+      "id": "alternative-signing",
+      "operation": "signature",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "baseline": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "valid_signature_verified": true,
+        "altered_message_rejected": true,
+        "signature_bytes": 7856
+      },
+      "retirement": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "valid_signature_verified": true,
+        "altered_message_rejected": true,
+        "signature_bytes": 7856
+      },
+      "outcome": "survived"
+    },
+    {
+      "id": "session-key-establishment",
+      "operation": "kem",
+      "algorithm": "ML-KEM-768",
+      "baseline": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "shared_secret_matched": true,
+        "ciphertext_bytes": 1088
+      },
+      "retirement": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "shared_secret_matched": true,
+        "ciphertext_bytes": 1088
+      },
+      "outcome": "survived"
+    },
+    {
+      "id": "legacy-agent-signing",
+      "operation": "signature",
+      "algorithm": "Ed25519",
+      "baseline": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "valid_signature_verified": true,
+        "altered_message_rejected": true,
+        "signature_bytes": 64
+      },
+      "retirement": {
+        "status": "passed",
+        "evidence": "openssl-executed",
+        "valid_signature_verified": true,
+        "altered_message_rejected": true,
+        "signature_bytes": 64
+      },
+      "outcome": "survived"
+    }
+  ],
+  "counts": {
+    "blocked": 1,
+    "survived": 4,
+    "inconclusive": 0
+  },
+  "limitations": [
+    "Synthetic fixtures and adapter-scoped policy; no global algorithm disabling.",
+    "A survived fixture does not establish application security or migration compatibility.",
+    "Unsupported providers and baseline failures are inconclusive."
+  ]
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+reports/
+
+.pqdrill/
+/benchmark.json
+/benchmark.html
+/inventory.json
+/inventory.html
+/pqdrill-report.html

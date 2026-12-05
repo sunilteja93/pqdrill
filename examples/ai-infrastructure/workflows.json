@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "workflows": [
+    {"id": "legacy-model-signing", "operation": "signature", "algorithm": "RSA"},
+    {"id": "migrated-model-signing", "operation": "signature", "algorithm": "ML-DSA-65"},
+    {"id": "alternative-signing", "operation": "signature", "algorithm": "SLH-DSA-SHA2-128s"},
+    {"id": "session-key-establishment", "operation": "kem", "algorithm": "ML-KEM-768"},
+    {"id": "legacy-agent-signing", "operation": "signature", "algorithm": "Ed25519"}
+  ]
+}
