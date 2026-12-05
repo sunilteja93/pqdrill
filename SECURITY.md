@@ -1,3 +1,15 @@
 # Security policy
 
-PQDrill is experimental. Do not rely on it as a production security control or a compliance certification. Never submit private keys, credentials or sensitive source. Use TLS probes only on authorized endpoints. Report vulnerabilities privately through the eventual repository's GitHub Security Advisories feature when enabled; until a repository and private channel exist, do not publish sensitive exploit details. Maintainers should enable private reporting before public release.
+PQDrill is experimental software. Do not rely on it
+as a production security control or compliance certification.
+
+## Reporting vulnerabilities
+
+Please report security vulnerabilities privately through
+the repository's GitHub Security Advisories feature.
+
+Do not include sensitive exploit details in public issues.
+Never submit private keys, credentials, customer data,
+or proprietary source code.
+
+Use TLS probes only on authorized endpoints.

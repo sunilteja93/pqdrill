@@ -75,7 +75,7 @@ docker run --rm pqdrill:local capabilities
 docker run --rm --network none pqdrill:local drill --profile ai-infrastructure --retire RSA
 ```
 
-Docker and hosted CI configurations are provided but have not been executed in the initial local validation. Container base tags and dependencies should be pinned by digest/hash for controlled deployments.
+Hosted CI has passed on Linux and macOS with Python 3.10 and 3.13, including a dedicated post-quantum cryptography test environment. The Docker configuration has not yet been independently validated. Container base tags and dependencies should be pinned by digest/hash for controlled deployments.
 
 ## Standards and references
 
